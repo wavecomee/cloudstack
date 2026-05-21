@@ -347,6 +347,10 @@ public class VolumeImportUnmanageManagerImpl implements VolumeImportUnmanageServ
         if (Hypervisor.HypervisorType.KVM.equals(host.getHypervisorType()) && !SUPPORTED_STORAGE_POOL_TYPES_FOR_KVM.contains(pool.getPoolType())) {
             logFailureAndThrowException(String.format("Importing and unmanaging volume are not supported for pool type %s on hypervisor %s", pool.getPoolType(), host.getHypervisorType()));
         }
+
+        if (Hypervisor.HypervisorType.XenServer.equals(host.getHypervisorType()) && !SUPPORTED_STORAGE_POOL_TYPES_FOR_XENSERVER.contains(pool.getPoolType())) {
+            logFailureAndThrowException(String.format("Importing and unmanaging volume are not supported for pool type %s on hypervisor %s", pool.getPoolType(), host.getHypervisorType()));
+        }
     }
 
     protected VolumeForImportResponse createVolumeForImportResponse(VolumeOnStorageTO volume, StoragePoolVO pool) {

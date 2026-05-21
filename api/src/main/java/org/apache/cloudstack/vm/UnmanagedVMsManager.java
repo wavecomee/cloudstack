@@ -23,6 +23,7 @@ import org.apache.cloudstack.framework.config.ConfigKey;
 import org.apache.cloudstack.framework.config.Configurable;
 import static com.cloud.hypervisor.Hypervisor.HypervisorType.KVM;
 import static com.cloud.hypervisor.Hypervisor.HypervisorType.VMware;
+import static com.cloud.hypervisor.Hypervisor.HypervisorType.XenServer;
 
 public interface UnmanagedVMsManager extends VmImportService, UnmanageVMService, PluggableService, Configurable {
 
@@ -73,6 +74,6 @@ public interface UnmanagedVMsManager extends VmImportService, UnmanageVMService,
             null);
 
     static boolean isSupported(Hypervisor.HypervisorType hypervisorType) {
-        return hypervisorType == VMware || hypervisorType == KVM;
+        return hypervisorType == VMware || hypervisorType == KVM || hypervisorType == XenServer;
     }
 }

@@ -34,10 +34,25 @@ import java.util.List;
 public interface VolumeImportUnmanageService extends PluggableService, Configurable {
 
      List<Hypervisor.HypervisorType> SUPPORTED_HYPERVISORS =
-            Arrays.asList(Hypervisor.HypervisorType.KVM, Hypervisor.HypervisorType.VMware);
+        Arrays.asList(
+            Hypervisor.HypervisorType.KVM,
+            Hypervisor.HypervisorType.VMware,
+            Hypervisor.HypervisorType.XenServer);
 
-    List<Storage.StoragePoolType> SUPPORTED_STORAGE_POOL_TYPES_FOR_KVM = Arrays.asList(Storage.StoragePoolType.NetworkFilesystem,
-            Storage.StoragePoolType.Filesystem, Storage.StoragePoolType.RBD, Storage.StoragePoolType.SharedMountPoint);
+    List<Storage.StoragePoolType> SUPPORTED_STORAGE_POOL_TYPES_FOR_KVM = 
+        Arrays.asList(
+            Storage.StoragePoolType.NetworkFilesystem,
+            Storage.StoragePoolType.Filesystem,
+            Storage.StoragePoolType.RBD,
+            Storage.StoragePoolType.SharedMountPoint);
+
+    List<Storage.StoragePoolType> SUPPORTED_STORAGE_POOL_TYPES_FOR_XENSERVER = 
+        Arrays.asList(
+            Storage.StoragePoolType.NetworkFilesystem,
+            Storage.StoragePoolType.IscsiLUN,
+            Storage.StoragePoolType.EXT,
+            Storage.StoragePoolType.LVM,
+            Storage.StoragePoolType.PreSetup);
 
     ConfigKey<Boolean> AllowImportVolumeWithBackingFile = new ConfigKey<>(Boolean.class,
             "allow.import.volume.with.backing.file",
