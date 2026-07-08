@@ -2550,11 +2550,13 @@ public class UnmanagedVMsManagerImpl implements UnmanagedVMsManager {
 
         performUnmanageVMInstancePrechecks(vmVO);
 
-        boolean isKvmVmStopped = VirtualMachine.State.Stopped.equals(vmVO.getState()) && vmVO.getHypervisorType() == Hypervisor.HypervisorType.KVM;
-        Long hostId = isKvmVmStopped ? vmVO.getLastHostId() : findSuitableHostId(vmVO);
+        boolean isStoppedWithLastHost = VirtualMachine.State.Stopped.equals(vmVO.getState())
+                && (vmVO.getHypervisorType() == Hypervisor.HypervisorType.KVM
+                    || vmVO.getHypervisorType() == Hypervisor.HypervisorType.XenServer);
+        Long hostId = isStoppedWithLastHost ? vmVO.getLastHostId() : findSuitableHostId(vmVO);
         String instanceName = vmVO.getInstanceName();
 
-        if (!isKvmVmStopped && !existsVMToUnmanage(instanceName, hostId)) {
+        if (!isStoppedWithLastHost && !existsVMToUnmanage(instanceName, hostId)) {
             throw new CloudRuntimeException(String.format("VM %s is not found in the hypervisor", vmVO));
         }
 

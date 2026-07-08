@@ -92,11 +92,12 @@ public final class CitrixGetUnmanagedInstancesCommandWrapper
                 instance.setPowerState(UnmanagedInstanceTO.PowerState.PowerOff);
         }
 
-        final String firmware = vmRec.platform.getOrDefault("firmware", "bios");
+        final Map<String, String> platform = vmRec.platform != null ? vmRec.platform : new java.util.HashMap<>();
+        final String firmware = platform.getOrDefault("firmware", "bios");
         if ("uefi".equalsIgnoreCase(firmware)) {
             instance.setBootType("UEFI");
             instance.setBootMode("true".equalsIgnoreCase(
-                    vmRec.platform.getOrDefault("secureboot", "false")) ? "SECURE" : "LEGACY");
+                    platform.getOrDefault("secureboot", "false")) ? "SECURE" : "LEGACY");
         } else {
             instance.setBootType("BIOS");
         }
@@ -124,7 +125,12 @@ public final class CitrixGetUnmanagedInstancesCommandWrapper
             disk.setFileBaseName(vdir.uuid);
             disk.setController("xvd");
             disk.setControllerUnit(0);
-            disk.setPosition(Integer.parseInt(vbdr.userdevice));
+            try {
+                disk.setPosition(Integer.parseInt(vbdr.userdevice));
+            } catch (NumberFormatException e) {
+                logger.warn(String.format("Non-numeric userdevice '%s' for VDI %s, defaulting position to 0", vbdr.userdevice, vdir.uuid));
+                disk.setPosition(0);
+            }
             disk.setDatastoreName(srRec.uuid);
             disks.add(disk);
         }
